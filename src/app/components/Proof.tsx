@@ -9,7 +9,6 @@ function CountUp({ to, decimals = 0, suffix = "" }: { to: number; decimals?: num
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setV(0);
     let raf = 0;
     const io = new IntersectionObserver(
@@ -17,7 +16,7 @@ function CountUp({ to, decimals = 0, suffix = "" }: { to: number; decimals?: num
         if (!entries[0].isIntersecting) return;
         io.disconnect();
         const t0 = performance.now();
-        const dur = 1800;
+        const dur = 2400;
         const step = (now: number) => {
           const t = Math.min(1, (now - t0) / dur);
           setV(to * (1 - Math.pow(1 - t, 3)));
@@ -25,7 +24,7 @@ function CountUp({ to, decimals = 0, suffix = "" }: { to: number; decimals?: num
         };
         raf = requestAnimationFrame(step);
       },
-      { threshold: 0.4 }
+      { threshold: 0.15 }
     );
     io.observe(el);
     return () => {
@@ -99,20 +98,26 @@ export default function Proof() {
         ))}
       </div>
 
-      <div className="proofCards">
-        {reviews.map((r, i) => (
-          <figure className="proofCard" key={r.name} style={{ "--i": i } as React.CSSProperties}>
-            <Stars />
-            <blockquote>{r.text}</blockquote>
-            <figcaption>
-              <span className="proofAv" aria-hidden="true">{r.name[0]}</span>
-              <span>
-                <b>{r.name}</b>
-                <i>{r.when} on Google</i>
-              </span>
-            </figcaption>
-          </figure>
-        ))}
+      <div className="proofSlider">
+        <div className="proofTrack">
+          {[0, 1].map((k) => (
+            <div className="proofSet" key={k} aria-hidden={k === 1}>
+              {reviews.map((r) => (
+                <figure className="proofCard" key={r.name + k}>
+                  <Stars />
+                  <blockquote>{r.text}</blockquote>
+                  <figcaption>
+                    <span className="proofAv" aria-hidden="true">{r.name[0]}</span>
+                    <span>
+                      <b>{r.name}</b>
+                      <i>{r.when} on Google</i>
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
