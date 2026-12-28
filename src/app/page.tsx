@@ -2,9 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "./components/Reveal";
-import RouteTimeline from "./components/RouteTimeline";
-import CarGlyph from "./components/CarGlyph";
-import SuvShowcase from "./components/SuvShowcase";
+import StoryScroll from "./components/StoryScroll";
 import HeroCluster from "./components/HeroCluster";
 
 export const metadata: Metadata = {
@@ -64,18 +62,30 @@ const reasons = [
   },
 ];
 
-const steps = [
+const chapters = [
   {
-    title: "Call with your dates",
+    kicker: "Call",
+    title: "Call with your dates.",
     desc: "Tell us the vehicle type and dates you need, plus anything relevant like taxi use, so we can match you properly from the start.",
+    big: "Dial",
   },
   {
-    title: "We confirm availability",
+    kicker: "Confirm",
+    title: "We confirm on the spot.",
     desc: "We confirm the best option and next steps on the call itself, not with a delayed callback later.",
+    big: "Yes",
   },
   {
-    title: "Pickup in Cairnlea",
-    desc: "Collect the vehicle and you're ready to go, with no separate paperwork appointment beforehand.",
+    kicker: "Pickup",
+    title: "Pick up in Cairnlea.",
+    desc: "Collect the vehicle and you are ready to go, with no separate paperwork appointment beforehand.",
+    big: "Cairnlea",
+  },
+  {
+    kicker: "Go",
+    title: "Short or long, same simple way.",
+    desc: "A weekend rental and a multi-month arrangement work the same way, with no confusing add-ons.",
+    big: "Go",
   },
 ];
 
@@ -97,9 +107,22 @@ export default function HomePage() {
       {/* HERO */}
       <HeroCluster />
 
-      {/* SCROLL SUV */}
+      {/* MARQUEE */}
+      <div className="marquee mt-10" aria-hidden="true">
+        <div className="marqueeTrack">
+          {[0, 1].map((k) => (
+            <div className="marqueeRow" key={k}>
+              {["Personal use", "Delivery-ready", "Taxi-ready", "Short term", "Long term", "Pickup in Cairnlea", "One phone call"].map((t) => (
+                <span key={t + k}>{t}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* STORY */}
       <div className="mt-16 sm:mt-24">
-        <SuvShowcase />
+        <StoryScroll chapters={chapters} />
       </div>
 
       {/* STAT TILES */}
@@ -177,9 +200,7 @@ export default function HomePage() {
               <div className="fleetArt" aria-hidden="true">
                 <span className="fa1" />
                 <span className="fa2" />
-                <svg viewBox="0 0 24 14" className="fleetCar">
-                  <CarGlyph />
-                </svg>
+                <span className="fleetNum">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <div className="fleetBody">
                 <div className="fleetTop">
@@ -195,14 +216,6 @@ export default function HomePage() {
             </Link>
           ))}
         </Stagger>
-      </Reveal>
-
-      {/* HOW IT WORKS */}
-      <Reveal as="section" className="mt-24 sm:mt-32">
-        <h2 className="display secTitle">Three steps, one call.</h2>
-        <div className="glass timelinePanel mt-10">
-          <RouteTimeline steps={steps} />
-        </div>
       </Reveal>
 
       {/* FINAL CTA */}
