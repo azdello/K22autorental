@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Reveal from "./components/Reveal";
 import RouteTimeline from "./components/RouteTimeline";
 import CarGlyph from "./components/CarGlyph";
+import WelcomeCar from "./components/WelcomeCar";
 
 export const metadata: Metadata = {
   title: "K22 Auto Rentals | Vehicle Rentals in Victoria",
@@ -181,6 +182,23 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SHOWROOM */}
+      <Reveal as="section" className="mt-20 sm:mt-28">
+        <div className="showroom glass">
+          <div className="showText">
+            <h2 className="display secTitle">Your car is ready when you are.</h2>
+            <p className="lead max-w-sm">
+              Choose a vehicle, call with your dates, and collect it in
+              Cairnlea. We keep it simple.
+            </p>
+            <Link href="/enquiry" className="btnSignal">
+              Send an enquiry
+            </Link>
+          </div>
+          <WelcomeCar />
+        </div>
+      </Reveal>
 
       {/* STAT TILES */}
       <Reveal as="section" className="mt-14 sm:mt-20">

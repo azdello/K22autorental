@@ -924,3 +924,78 @@ main, footer { position: relative; z-index: 1; }
   .reveal:not(.is-in) .stagger > * { opacity: 1; transform: none; }
   .aurora b { display: none; }
 }
+
+/* ===== Welcome car: turntable spin, door opens, greeting ===== */
+.showroom {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem; align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden;
+}
+.showText { display: grid; gap: 1rem; justify-items: start; }
+@media (max-width: 860px) { .showroom { grid-template-columns: 1fr; } }
+
+.wcStage { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 16 / 10; }
+.wcDisc {
+  position: absolute; left: 50%; bottom: 4%; width: 92%; height: 34%; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 157, 46, .35), rgba(255, 157, 46, 0) 70%);
+}
+.wcRing {
+  position: absolute; left: 50%; bottom: 8%; width: 80%; aspect-ratio: 1; margin-left: -40%;
+  border-radius: 50%; border: 2px dashed rgba(255, 157, 46, .55); box-shadow: 0 0 30px rgba(255, 157, 46, .25);
+  transform: translateY(34%) rotateX(74deg);
+}
+.wcPersp { position: absolute; inset: 0; display: grid; align-items: center; perspective: 900px; padding: 0 4%; }
+.wcTurn { width: 100%; opacity: 0; }
+.wcTurn svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .45)); overflow: visible; }
+.wcDoor { transform-box: view-box; transform-origin: 262px 100px; }
+.wcInterior, .wcBeam, .wcSpill { opacity: 0; }
+.wcBubble {
+  position: absolute; left: 50%; top: 2%; z-index: 3; transform: translateX(-50%) scale(.6); opacity: 0;
+  padding: .6rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; white-space: nowrap;
+  color: var(--signal-ink); background: linear-gradient(135deg, #ffd166, var(--signal));
+  box-shadow: 0 14px 34px rgba(255, 157, 46, .4);
+}
+.wcBubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 14px; height: 14px; margin-left: -7px;
+  background: var(--signal); transform: rotate(45deg); border-radius: 3px;
+}
+
+.reveal.is-in .wcRing { animation: wcRingSpin 14s linear infinite; }
+.reveal.is-in .wcTurn { animation: wcTurn 14s var(--ease) infinite; }
+.reveal.is-in .wcDoor { animation: wcDoor 14s ease-in-out infinite; }
+.reveal.is-in .wcInterior { animation: wcInterior 14s ease-in-out infinite; }
+.reveal.is-in .wcSpill { animation: wcInterior 14s ease-in-out infinite; }
+.reveal.is-in .wcBeam { animation: wcBeam 14s ease-in-out infinite; }
+.reveal.is-in .wcBubble { animation: wcBubble 14s var(--ease) infinite; }
+.reveal.is-in .wcSpokes { animation: wcWheel 14s ease-out infinite; }
+
+@keyframes wcRingSpin { from { transform: translateY(34%) rotateX(74deg) rotateZ(0deg); } to { transform: translateY(34%) rotateX(74deg) rotateZ(360deg); } }
+@keyframes wcTurn {
+  0% { transform: rotateY(-100deg) translateX(-30px); opacity: 0; }
+  9% { opacity: 1; }
+  13%, 62% { transform: rotateY(0deg) translateX(0); opacity: 1; }
+  82% { transform: rotateY(360deg); opacity: 1; }
+  96% { transform: rotateY(360deg); opacity: 1; }
+  100% { transform: rotateY(360deg); opacity: 0; }
+}
+@keyframes wcDoor {
+  0%, 15% { transform: scaleX(1) skewY(0deg); }
+  21%, 53% { transform: scaleX(.26) skewY(7deg); }
+  60%, 100% { transform: scaleX(1) skewY(0deg); }
+}
+@keyframes wcInterior { 0%, 15% { opacity: 0; } 20%, 53% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes wcBeam {
+  0%, 12% { opacity: 0; } 14% { opacity: 1; } 17% { opacity: .25; } 20% { opacity: 1; }
+  30%, 52% { opacity: .55; } 58%, 100% { opacity: 0; }
+}
+@keyframes wcBubble {
+  0%, 20% { opacity: 0; transform: translateX(-50%) scale(.6); }
+  25%, 51% { opacity: 1; transform: translateX(-50%) scale(1); }
+  56%, 100% { opacity: 0; transform: translateX(-50%) scale(.6); }
+}
+@keyframes wcWheel { 0% { transform: rotate(-900deg); } 13%, 100% { transform: rotate(0deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wcTurn { opacity: 1; animation: none !important; }
+  .wcBubble { opacity: 1; transform: translateX(-50%) scale(1); animation: none !important; }
+  .wcRing, .wcDoor, .wcInterior, .wcSpill, .wcBeam, .wcSpokes { animation: none !important; }
+}
