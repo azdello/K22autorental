@@ -2,8 +2,6 @@
 
 import { useEffect } from "react";
 
-const SPARKS = [6, 14, 23, 31, 39, 47, 55, 63, 71, 79, 87, 94];
-
 export default function FxLayer() {
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -38,16 +36,6 @@ export default function FxLayer() {
         <i />
         <i />
         <i />
-        {SPARKS.map((left, n) => (
-          <b
-            key={left}
-            style={{
-              left: `${left}%`,
-              animationDelay: `${(n * 0.9) % 9}s`,
-              animationDuration: `${8 + (n % 4) * 2}s`,
-            }}
-          />
-        ))}
       </div>
     </>
   );

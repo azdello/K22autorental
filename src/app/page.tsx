@@ -48,29 +48,6 @@ const fleetPreview = [
   },
 ];
 
-const reasons = [
-  {
-    icon: "M5 13l4 4L19 7",
-    title: "All-inclusive approach",
-    desc: "Straightforward hire options with no confusing add-ons or hidden steps between you and the road.",
-  },
-  {
-    icon: "M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-    title: "Flexible terms",
-    desc: "Short-term and long-term hire, so a weekend rental and a multi-month arrangement both work the same simple way.",
-  },
-  {
-    icon: "M4 7h16M4 12h10M4 17h6",
-    title: "Category match",
-    desc: "Tell us whether it's personal use, delivery work, or taxi-ready, and we match you to the right vehicle for the job.",
-  },
-  {
-    icon: "M13 3L5 14h6l-1 7 8-11h-6l1-7z",
-    title: "Fast response",
-    desc: "Call with your dates and we confirm availability on the spot, rather than leaving you waiting on a callback.",
-  },
-];
-
 const chapters = [
   {
     kicker: "Call",
@@ -98,14 +75,6 @@ const chapters = [
   },
 ];
 
-function Icon({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-      <path d={d} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function Stagger({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`stagger ${className}`.trim()}>{children}</div>;
 }
@@ -116,41 +85,10 @@ export default function HomePage() {
       {/* HERO */}
       <HeroCluster />
 
-      {/* MARQUEE */}
-      <div className="marquee mt-10" aria-hidden="true">
-        <div className="marqueeTrack">
-          {[0, 1].map((k) => (
-            <div className="marqueeRow" key={k}>
-              {["Personal use", "Delivery-ready", "Taxi-ready", "Short term", "Long term", "Pickup in Cairnlea", "One phone call"].map((t) => (
-                <span key={t + k}>{t}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* STORY */}
-      <div className="mt-16 sm:mt-24">
+      <div className="mt-20 sm:mt-28">
         <StoryScroll chapters={chapters} />
       </div>
-
-      {/* STAT TILES */}
-      <Reveal as="section" className="mt-14 sm:mt-20">
-        <Stagger className="tiles">
-          <div className="tile glass spot" style={{ "--i": 0 } as CSSProperties}>
-            <b>Cairnlea</b>
-            <span>Pickup point, convenient for Melbourne&rsquo;s west.</span>
-          </div>
-          <div className="tile glass spot" style={{ "--i": 1 } as CSSProperties}>
-            <b>On the call</b>
-            <span>We confirm availability while you&rsquo;re on the phone.</span>
-          </div>
-          <div className="tile glass spot" style={{ "--i": 2 } as CSSProperties}>
-            <b>Four categories</b>
-            <span>Personal, delivery-ready, and taxi-ready sedans &amp; SUVs.</span>
-          </div>
-        </Stagger>
-      </Reveal>
 
       {/* ABOUT */}
       <Reveal as="section" className="mt-24 sm:mt-32">
@@ -161,32 +99,6 @@ export default function HomePage() {
           phone call, and we confirm what&rsquo;s available before you hang
           up.
         </p>
-      </Reveal>
-
-      {/* WHY K22 */}
-      <Reveal as="section" className="mt-24 sm:mt-32">
-        <h2 className="display secTitle">
-          Built around a fast, straightforward call.
-        </h2>
-        <p className="lead mt-4 max-w-md">
-          Call or send a quick enquiry. Tell us what you need and we sort the
-          rest.
-        </p>
-        <Stagger className="whyGrid mt-10">
-          {reasons.map((r, i) => (
-            <div
-              key={r.title}
-              className="whyCard glass spot"
-              style={{ "--i": i } as CSSProperties}
-            >
-              <span className="whyIcon">
-                <Icon d={r.icon} />
-              </span>
-              <h3>{r.title}</h3>
-              <p>{r.desc}</p>
-            </div>
-          ))}
-        </Stagger>
       </Reveal>
 
       {/* FLEET */}

@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import Gauge from "./Gauge";
-import Lamps from "./Lamps";
 
 const links = [
   { href: "/", label: "Home", icon: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" },
@@ -13,7 +11,6 @@ const links = [
   { href: "/choose-us", label: "Why us", icon: "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" },
   { href: "/enquiry", label: "Enquiry", icon: "M4 5h16v11H8l-4 4z" },
 ];
-const BASE = [0.22, 0.3, 0.26, 0.34];
 
 export default function ClusterHeader() {
   const pathname = usePathname() || "/";
@@ -21,7 +18,6 @@ export default function ClusterHeader() {
     l.href === "/" ? pathname === "/" : pathname.startsWith(l.href)
   );
   const [boost, setBoost] = useState(true);
-  const [p, setP] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
 
@@ -35,8 +31,6 @@ export default function ClusterHeader() {
     let raf = 0;
     const calc = () => {
       raf = 0;
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      setP(h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0);
       setScrolled(window.scrollY > 50);
     };
     const onScroll = () => {
@@ -52,8 +46,6 @@ export default function ClusterHeader() {
     };
   }, []);
 
-  const sv = boost ? 1 : 0.05 + 0.9 * p;
-  const tv = boost ? 1 : (active >= 0 ? BASE[active] : 0.2) + 0.3 * p;
   const k = hover !== null ? hover : active;
   const title = active >= 0 ? links[active].label : "K22";
 
@@ -61,10 +53,6 @@ export default function ClusterHeader() {
     <>
       <header className={`cl ${scrolled ? "clS" : ""} ${boost ? "clBoot" : ""}`}>
         <div className="clIn container">
-          <div className="clGauge" style={{ "--v": sv } as CSSProperties}>
-            <Gauge id="hs" max={180} step={20} redFrom={160} unit="km/h" numerals={false} minor={1} />
-          </div>
-
           <div className="clTft">
             <Link href="/" className="clLogo" aria-label="K22 Auto Rentals home">
               <Image
@@ -103,17 +91,12 @@ export default function ClusterHeader() {
             </div>
 
             <div className="clRight">
-              <Lamps className={boost ? "lampsOn" : ""} />
               <a href="tel:0430277558" className="clCall mono">
                 <span className="navDot" aria-hidden="true" />
                 <span className="clCallNum">0430 277 558</span>
                 <span className="clCallTxt">Call</span>
               </a>
             </div>
-          </div>
-
-          <div className="clGauge" style={{ "--v": tv } as CSSProperties}>
-            <Gauge id="ht" max={8} step={1} redFrom={6.5} unit="x1000 rpm" numerals={false} minor={1} flutter />
           </div>
         </div>
       </header>

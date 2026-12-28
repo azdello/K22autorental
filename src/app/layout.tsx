@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import PageTransition from "./components/PageTransition";
 import FxLayer from "./components/FxLayer";
 import ClusterHeader from "./components/ClusterHeader";
 import Link from "next/link";
@@ -96,6 +97,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased">
         <FxLayer />
+        <PageTransition />
         <ClusterHeader />
 
         {/* Page */}

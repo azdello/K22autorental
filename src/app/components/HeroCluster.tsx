@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import Gauge from "./Gauge";
-import Lamps from "./Lamps";
 
 export default function HeroCluster() {
   const sRef = useRef<HTMLDivElement>(null);
@@ -44,7 +43,7 @@ export default function HeroCluster() {
     <section className="binnacle" aria-label="K22 Auto Rentals">
       <div className="binGrid">
         <div className="binG binSpeed" ref={sRef} style={{ "--v": 0 } as CSSProperties}>
-          <Gauge id="bs" max={180} step={20} redFrom={160} unit="km/h" numSize={15} minor={1} />
+          <Gauge id="bs" max={180} step={20} redFrom={160} unit="km/h" numSize={13} minor={1} />
         </div>
 
         <div className="tft heroTft">
@@ -72,7 +71,7 @@ export default function HeroCluster() {
             </Link>
           </div>
           <div className="tftBot">
-            <Lamps className="lampsOn" />
+            <span />
             <div className="odo" aria-label="Pickup point Cairnlea">
               <small>Pickup</small>
               <span>Cairnlea</span>
@@ -81,7 +80,7 @@ export default function HeroCluster() {
         </div>
 
         <div className="binG binTach" ref={tRef} style={{ "--v": 0 } as CSSProperties}>
-          <Gauge id="bt" max={8} step={1} redFrom={6.5} unit="x1000 rpm" numSize={17} minor={1} flutter />
+          <Gauge id="bt" max={8} step={1} redFrom={6.5} unit="x1000 rpm" numSize={14} minor={1} flutter />
         </div>
       </div>
     </section>

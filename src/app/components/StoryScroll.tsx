@@ -104,10 +104,6 @@ export default function StoryScroll({ chapters }: { chapters: Chapter[] }) {
             ))}
           </div>
 
-          <div className="storyCta">
-            <a href="tel:0430277558" className="btnSignal">Call 0430 277 558</a>
-            <Link href="/enquiry" className="btnOutline">Send an enquiry</Link>
-          </div>
         </div>
 
         <ol className="storyList">
