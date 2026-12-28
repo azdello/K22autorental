@@ -1016,3 +1016,64 @@ main, footer { position: relative; z-index: 1; }
 @keyframes roadMove { to { stroke-dashoffset: -20; } }
 .orbitCore { align-content: center; padding-top: 14%; }
 @media (prefers-reduced-motion: reduce) { .dialNeedle, .dialRoad { animation: none !important; } .dialArc { animation: none !important; stroke-dashoffset: 28; } }
+
+/* ===== 360 camera screen mock ===== */
+.svFrame {
+  width: 100%; max-width: 560px; margin: 0 auto; padding: 14px; border-radius: 28px;
+  background: linear-gradient(145deg, #3a3e45, #121417 55%, #2a2d33);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.svScreen { border-radius: 18px; overflow: hidden; background: #08090b; border: 1px solid rgba(255, 255, 255, .06); }
+.svBar { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; background: #0e1014; font-size: .78rem; color: var(--muted); }
+.svGear { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: #ff4d3d; color: #fff; font-weight: 800; font-size: .75rem; }
+.svTitle { flex: 1; font-weight: 600; color: var(--ink); }
+.svRec { display: inline-flex; align-items: center; gap: .35rem; }
+.svRec i { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; display: inline-block; animation: dotPulse 2s ease-in-out infinite; }
+.svPanes { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
+.svPane { position: relative; aspect-ratio: 2 / 3; overflow: hidden; }
+.svPane svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.svChip { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 9px; border-radius: 999px; font-size: .7rem; font-weight: 700; background: rgba(0, 0, 0, .55); color: #fff; }
+.svDist { position: absolute; right: 8px; top: 8px; z-index: 2; width: 4.2rem; height: 1.6rem; }
+.svDist span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 8px; font-weight: 800; font-size: .8rem; opacity: 0; }
+.svDist .d1 { background: #3ddc84; color: #04210f; }
+.svDist .d2 { background: #ffc83d; color: #2a1d00; }
+.svDist .d3 { background: #ff7a3d; color: #2a0f00; }
+.svDist .d4 { background: #ff4d3d; color: #fff; }
+.svTabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; background: #0e1014; }
+.svTabs span { text-align: center; padding: .4rem 0; border-radius: 8px; font-size: .75rem; color: var(--muted-2); background: rgba(255, 255, 255, .03); }
+.svTabs .on { color: var(--signal-ink); background: var(--signal); font-weight: 700; }
+.svWedge, .svZ { opacity: 0; }
+.svW2 { animation-delay: .5s; } .svW3 { animation-delay: 1s; } .svW4 { animation-delay: 1.5s; }
+.svBollard { transform-box: view-box; transform-origin: 100px 194px; transform: scale(.25); opacity: 0; }
+
+.reveal.is-in .svWorld { animation: svWorld 9s ease-in-out infinite; }
+.reveal.is-in .svWedge { animation: svWedge 3s ease-in-out infinite; }
+.reveal.is-in .svZg { animation: svZg 9s linear infinite; }
+.reveal.is-in .svZy { animation: svZy 9s linear infinite; }
+.reveal.is-in .svZr { animation: svZr 9s linear infinite; }
+.reveal.is-in .svBollard { animation: svBollard 9s ease-in-out infinite; }
+.reveal.is-in .svDist .d1 { animation: svD1 9s linear infinite; }
+.reveal.is-in .svDist .d2 { animation: svD2 9s linear infinite; }
+.reveal.is-in .svDist .d3 { animation: svD3 9s linear infinite; }
+.reveal.is-in .svDist .d4 { animation: svD4 9s linear infinite; }
+
+@keyframes svWorld {
+  0% { transform: translateY(150px); opacity: 0; } 6% { opacity: 1; }
+  66%, 90% { transform: translateY(0); opacity: 1; } 96% { opacity: 0; transform: translateY(0); } 100% { transform: translateY(150px); opacity: 0; }
+}
+@keyframes svWedge { 0%, 100% { opacity: .06; } 50% { opacity: .2; } }
+@keyframes svZg { 0%, 20% { opacity: 0; } 24%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes svZy { 0%, 38% { opacity: 0; } 42%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes svZr { 0%, 56% { opacity: 0; } 60%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes svBollard {
+  0%, 8% { transform: scale(.25); opacity: 0; } 14% { opacity: 1; }
+  66%, 90% { transform: scale(1.25); opacity: 1; } 96% { opacity: 0; } 100% { transform: scale(.25); opacity: 0; }
+}
+@keyframes svD1 { 0%, 12% { opacity: 0; } 14%, 33% { opacity: 1; } 35%, 100% { opacity: 0; } }
+@keyframes svD2 { 0%, 34% { opacity: 0; } 36%, 51% { opacity: 1; } 53%, 100% { opacity: 0; } }
+@keyframes svD3 { 0%, 52% { opacity: 0; } 54%, 63% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes svD4 { 0%, 64% { opacity: 0; } 66%, 92% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .svWorld, .svWedge, .svZ, .svBollard, .svDist span { animation: none !important; }
+  .svZ { opacity: 1; } .svBollard { opacity: 1; transform: scale(1); } .svDist .d4 { opacity: 1; }
+}
