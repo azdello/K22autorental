@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ suburb: s
   const a = bySlug(suburb);
   if (!a) return {};
   const title = `Car Rental ${a.name} | Cheap Car Hire Near ${a.name}`;
-  const description = `Car rental for ${a.name} and nearby suburbs. Hatchbacks, sedans, SUVs and taxi-ready cars, short or long term, unlimited kms. Pickup in Cairnlea. Call 0430 277 558.`;
+  const description = `Car rental for ${a.name} and nearby suburbs. Hatchbacks, sedans, SUVs and taxi-ready cars, short or long term. Pickup in Cairnlea. Call 0430 277 558.`;
   return {
     title,
     description,
@@ -48,7 +48,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
     },
     {
       q: "Is it short term or long term?",
-      a: "Both. A weekend rental and a multi-month arrangement work the same simple way, with unlimited kms and no confusing add-ons.",
+      a: "Both. A weekend rental and a multi-month arrangement work the same simple way, with no confusing add-ons.",
     },
     {
       q: "How do I book?",
@@ -80,7 +80,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
 
       <h1 className="display secTitle seoH1">Car rental in {a.name}</h1>
       <p className="lead seoLead">
-        {a.blurb} Choose a hatchback, sedan, SUV or taxi-ready car, hire it for a weekend or a few months, and drive with unlimited kms.
+        {a.blurb} Choose a hatchback, sedan, SUV or taxi-ready car, and hire it for a weekend or a few months.
       </p>
       <div className="seoCtas">
         <a href="tel:0430277558" className="btnSignal">Call 0430 277 558</a>
@@ -100,7 +100,8 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
         <ul className="seoList">
           <li>One phone call. We confirm availability while you are on the line.</li>
           <li>Pickup in Cairnlea, with clear directions if it is your first time.</li>
-          <li>Short term or long term hire, with unlimited kms.</li>
+          <li>Roadside assistance, maintenance and rego looked after, with comprehensive insurance options available.</li>
+          <li>Short term or long term hire, with no confusing add-ons.</li>
           <li>Personal use, delivery work and taxi-ready cars, matched to what you need.</li>
           <li>Rated 5.0 on Google from 59+ reviews.</li>
         </ul>

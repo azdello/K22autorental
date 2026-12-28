@@ -10,7 +10,7 @@ import Hero from "./components/Hero";
 export const metadata: Metadata = {
   title: "Car Rental Melbourne West & North | K22 Auto Rentals",
   description:
-    "Car rental across Melbourne's west and north: hatchbacks, sedans, SUVs and taxi-ready cars with unlimited kms. Pickup in Cairnlea. Rated 5.0 on Google. Call 0430 277 558.",
+    "Car rental across Melbourne's west and north: hatchbacks, sedans, SUVs and taxi-ready cars. Pickup in Cairnlea. Rated 5.0 on Google. Call 0430 277 558.",
   alternates: { canonical: "/" },
 };
 
@@ -75,6 +75,21 @@ const chapters = [
     big: "Go",
   },
 ];
+
+const perks = [
+  { icon: "M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z", title: "Roadside assistance", desc: "If something goes wrong on the road, help is a phone call away." },
+  { icon: "M14.500 6.500a4 4 0 0 1-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5L15 12l-2-2z", title: "Maintenance", desc: "Servicing is looked after, so the car is ready to drive when you collect it." },
+  { icon: "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3", title: "Rego included", desc: "Registration is covered, so there is no renewal to chase." },
+  { icon: "M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.500 6.700 19.400l1.200-6L3.400 9.300l6-.7z", title: "Comprehensive insurance options", desc: "Cover options are available. Ask us when you call or send an enquiry." },
+];
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+      <path d={d} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function Stagger({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`stagger ${className}`.trim()}>{children}</div>;
@@ -141,6 +156,21 @@ export default function HomePage() {
                 <span className="cardGo">Enquire about this one</span>
               </div>
             </Link>
+          ))}
+        </Stagger>
+      </Reveal>
+
+      {/* BENEFITS */}
+      <Reveal as="section" className="mt-24 sm:mt-32">
+        <h2 className="display secTitle max-w-xl">What comes with the car.</h2>
+        <p className="lead mt-4 max-w-md">The boring parts are looked after, so you can just drive.</p>
+        <Stagger className="perks mt-10">
+          {perks.map((x, i) => (
+            <div className="perk" key={x.title} style={{ "--i": i } as CSSProperties}>
+              <span className="perkIco"><Icon d={x.icon} /></span>
+              <h3>{x.title}</h3>
+              <p>{x.desc}</p>
+            </div>
           ))}
         </Stagger>
       </Reveal>

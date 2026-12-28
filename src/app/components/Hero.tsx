@@ -23,8 +23,7 @@ export default function Hero() {
       </div>
       <dl className="heroFacts">
         <div><dt>Pickup</dt><dd>Cairnlea</dd></div>
-        <div><dt>Distance</dt><dd>Unlimited kms</dd></div>
-        <div><dt>Booking</dt><dd>One phone call</dd></div>
+        <div><dt>Booking</dt><dd>Call or send an enquiry</dd></div>
       </dl>
     </section>
   );
