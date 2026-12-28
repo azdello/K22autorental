@@ -138,23 +138,35 @@ export default function HomePage() {
                   <stop offset="1" stopColor="#ff9d2e" />
                 </linearGradient>
               </defs>
-              <circle cx="200" cy="200" r="176" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
-              <circle cx="200" cy="200" r="128" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
-              <circle cx="200" cy="200" r="84" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
-              <circle className="ringDraw rd1" cx="200" cy="200" r="176" pathLength="100" stroke="url(#k22g)" strokeWidth="5" strokeLinecap="round" />
-              <circle className="ringDraw rd2" cx="200" cy="200" r="128" pathLength="100" stroke="#4cc9f0" strokeOpacity=".8" strokeWidth="4" strokeLinecap="round" />
-              <circle className="ringDraw rd3" cx="200" cy="200" r="84" pathLength="100" stroke="#ffd166" strokeOpacity=".7" strokeWidth="3" strokeLinecap="round" />
-              <g className="orbitSpin">
-                <g transform="translate(376 200) rotate(90) scale(1.5) translate(-12 -7)" className="orbitCar">
-                  <CarGlyph />
-                </g>
+              <circle cx="200" cy="200" r="184" fill="#0f1114" stroke="rgba(255,255,255,.12)" strokeWidth="2" />
+              <circle cx="200" cy="200" r="170" stroke="rgba(255,255,255,.06)" strokeWidth="1.5" />
+              {Array.from({ length: 41 }).map((_, n) => {
+                const ang = (135 + n * 6.75) * (Math.PI / 180);
+                const major = n % 5 === 0;
+                const r1 = major ? 140 : 150;
+                const r2 = 162;
+                return (
+                  <line
+                    key={n}
+                    x1={(200 + r1 * Math.cos(ang)).toFixed(2)}
+                    y1={(200 + r1 * Math.sin(ang)).toFixed(2)}
+                    x2={(200 + r2 * Math.cos(ang)).toFixed(2)}
+                    y2={(200 + r2 * Math.sin(ang)).toFixed(2)}
+                    stroke={n > 32 ? "#ff5a3c" : major ? "#f3f2ee" : "rgba(255,255,255,.4)"}
+                    strokeWidth={major ? 3 : 1.5}
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+              <path className="dialArc" d="M 82 318 A 168 168 0 1 1 318 318" pathLength="100" stroke="url(#k22g)" strokeWidth="6" strokeLinecap="round" />
+              <g className="dialNeedle">
+                <path d="M200 208 L196 196 L200 60 L204 196 Z" fill="#ff9d2e" />
+                <circle cx="200" cy="200" r="12" fill="#1b1d21" stroke="#ff9d2e" strokeWidth="3" />
               </g>
-              <g className="orbitSpin orbitSlow">
-                <circle cx="328" cy="200" r="5" fill="#4cc9f0" />
+              <g transform="translate(176 268) scale(2)" className="orbitCar">
+                <CarGlyph />
               </g>
-              <g className="orbitSpin orbitRev">
-                <circle cx="116" cy="200" r="4" fill="#ffd166" />
-              </g>
+              <path className="dialRoad" d="M120 330 L280 330" stroke="rgba(255,255,255,.5)" strokeWidth="2" strokeDasharray="10 10" />
             </svg>
             <div className="orbitCore">
               <div className="display">Cairnlea</div>

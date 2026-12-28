@@ -1,95 +1,127 @@
+const DOOR = "M210 140 L210 94 L214 56 Q216 50 224 50 L262 50 Q270 50 276 56 L304 98 L304 140 Z";
+
+function Wheel({ cx }: { cx: number }) {
+  const cy = 138;
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r="40" fill="#08090b" />
+      <circle cx={cx} cy={cy} r="34" fill="#16181c" />
+      <circle cx={cx} cy={cy} r="34" fill="none" stroke="#2c3036" strokeWidth="2" />
+      <g className="wcSpokes" style={{ transformOrigin: `${cx}px ${cy}px` }}>
+        <circle cx={cx} cy={cy} r="24" fill="url(#kRim)" />
+        <circle cx={cx} cy={cy} r="21" fill="#1b1d21" />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <g key={a} transform={`rotate(${a} ${cx} ${cy})`}>
+            <path
+              d={`M${cx - 3.2} ${cy - 5} L${cx - 2.2} ${cy - 20} L${cx + 2.2} ${cy - 20} L${cx + 3.2} ${cy - 5} Z`}
+              fill="url(#kRim)"
+            />
+          </g>
+        ))}
+        <circle cx={cx} cy={cy} r="6" fill="url(#kRim)" />
+        <circle cx={cx} cy={cy} r="2.4" fill="#0b0c0e" />
+      </g>
+    </g>
+  );
+}
+
 export default function WelcomeCar() {
   return (
     <div
       className="wcStage"
       role="img"
-      aria-label="A K22 car turning on a platform and opening its door to welcome you"
+      aria-label="A Toyota Kluger style SUV turning on a platform and opening its door to welcome you"
     >
       <div className="wcDisc" />
-      <div className="wcRing" />
+      <div className="wcPlatform">
+        <span className="wcRimOuter" />
+        <span className="wcTicks" />
+        <span className="wcTop" />
+      </div>
       <div className="wcBubble">Welcome to K22</div>
       <div className="wcPersp">
         <div className="wcTurn">
-          <svg viewBox="0 0 420 190" fill="none">
+          <svg viewBox="0 0 440 200" fill="none">
             <defs>
-              <linearGradient id="wcBody" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#ffd166" />
-                <stop offset="0.45" stopColor="#ff9d2e" />
-                <stop offset="1" stopColor="#b85c00" />
+              <linearGradient id="kBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#c3c9d2" />
+                <stop offset="0.18" stopColor="#8d95a1" />
+                <stop offset="0.55" stopColor="#4d535d" />
+                <stop offset="1" stopColor="#23262c" />
               </linearGradient>
-              <linearGradient id="wcGlass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#7fdcff" stopOpacity="0.9" />
-                <stop offset="1" stopColor="#12202b" />
+              <linearGradient id="kGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#8fa6b8" />
+                <stop offset="0.5" stopColor="#1a2430" />
+                <stop offset="1" stopColor="#0a1018" />
               </linearGradient>
-              <linearGradient id="wcBeam" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#fff3c4" stopOpacity="0.85" />
-                <stop offset="1" stopColor="#fff3c4" stopOpacity="0" />
+              <linearGradient id="kRim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#e9edf2" />
+                <stop offset="1" stopColor="#7c838d" />
               </linearGradient>
-              <radialGradient id="wcCabin" cx="0.5" cy="0.6" r="0.7">
-                <stop offset="0" stopColor="#6b4a1e" />
-                <stop offset="1" stopColor="#1a120a" />
+              <linearGradient id="kBeam" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fff6d6" stopOpacity="0.9" />
+                <stop offset="1" stopColor="#fff6d6" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="kCabin" cx="0.5" cy="0.6" r="0.8">
+                <stop offset="0" stopColor="#6a5238" />
+                <stop offset="1" stopColor="#15110d" />
               </radialGradient>
             </defs>
 
-            <ellipse cx="200" cy="170" rx="165" ry="10" fill="#000" opacity="0.5" />
-            <ellipse className="wcSpill" cx="205" cy="168" rx="85" ry="9" fill="#ffb347" />
+            <ellipse cx="220" cy="178" rx="205" ry="10" fill="#000" opacity="0.55" />
+            <ellipse className="wcSpill" cx="258" cy="175" rx="60" ry="6" fill="#ffb347" opacity="0.45" />
+            <path className="wcBeam" d="M420 118 L440 104 L440 146 Z" fill="url(#kBeam)" />
 
-            <path className="wcBeam" d="M374 118 L420 96 L420 142 Z" fill="url(#wcBeam)" />
-
-            {/* body */}
+            {/* body shell */}
             <path
-              d="M24 144 L24 118 Q24 106 40 102 L108 94 L138 64 Q146 56 160 56 L242 56 Q256 56 266 66 L290 94 L350 102 Q376 106 376 128 L376 144 Z"
-              fill="url(#wcBody)"
+              d="M22 152 L20 112 Q20 96 30 90 L44 82 L64 54 Q70 45 84 43 L238 41 Q258 41 270 50 L326 80 L394 88 Q421 94 422 120 L422 152 Z"
+              fill="url(#kBody)"
             />
-            <path d="M30 122 L370 122" stroke="#fff" strokeOpacity="0.18" strokeWidth="1.5" />
+            {/* roof rails */}
+            <path d="M80 38 L250 36" stroke="#cfd5dd" strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M86 41 L88 38 M240 40 L242 36" stroke="#8a9099" strokeWidth="2" />
+            {/* shoulder highlight and character line */}
+            <path d="M34 98 L326 94 L394 96" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M30 124 L412 126" stroke="#000" strokeOpacity="0.35" strokeWidth="1.4" />
+            {/* black lower cladding */}
+            <path d="M22 146 L422 146 L422 152 L22 152 Z" fill="#0d0e10" />
+            <path d="M22 140 L422 140" stroke="#0d0e10" strokeOpacity="0.5" strokeWidth="1" />
+
+            {/* fixed side glass: second row and third row */}
+            <path d="M148 52 L204 52 L204 90 L146 90 Z" fill="url(#kGlass)" />
+            <path d="M86 52 L142 52 L140 90 L70 90 Q64 90 68 80 Z" fill="url(#kGlass)" />
+            <path d="M144 52 L146 92" stroke="#0b0c0e" strokeWidth="5" />
+            <path d="M70 91 L204 91 M146 91 L146 91" stroke="#d3d8df" strokeWidth="1.6" />
             {/* windscreen */}
-            <path d="M262 96 L254 68 L264 68 Q268 68 272 72 L288 94 Z" fill="url(#wcGlass)" />
-            {/* lights */}
-            <path d="M366 108 L376 112 L376 122 L364 120 Z" fill="#fff3c4" />
-            <path d="M24 112 L36 110 L36 122 L24 124 Z" fill="#e5391f" />
+            <path d="M270 50 L324 82 L306 90 L276 56 Z" fill="url(#kGlass)" />
+            {/* tail light and spoiler */}
+            <path d="M20 98 L28 96 L30 120 L21 120 Z" fill="#d6261a" />
+            <path d="M44 80 L66 52" stroke="#0d0e10" strokeWidth="3" strokeLinecap="round" />
+            {/* head light */}
+            <path d="M398 100 L420 106 L421 116 L402 114 Z" fill="#fff8e0" />
+            <path d="M404 120 L421 122 L421 126 L404 125 Z" fill="#d8dde4" />
+            {/* rear handle */}
+            <rect x="124" y="104" width="22" height="4" rx="2" fill="#12141a" />
 
-            {/* wheel arches */}
-            <circle cx="100" cy="142" r="36" fill="#0d0f12" />
-            <circle cx="300" cy="142" r="36" fill="#0d0f12" />
+            {Wheel({ cx: 110 })}
+            {Wheel({ cx: 338 })}
 
-            {/* interior revealed when the door opens */}
+            {/* interior shown when door opens */}
             <g className="wcInterior">
-              <path
-                d="M142 136 L142 96 L154 64 Q158 59 166 59 L238 59 Q246 59 252 66 L262 96 L262 136 Z"
-                fill="url(#wcCabin)"
-              />
-              <rect x="176" y="84" width="40" height="46" rx="12" fill="#8a5a22" />
-              <rect x="182" y="66" width="26" height="24" rx="10" fill="#a8702c" />
-              <ellipse cx="244" cy="100" rx="6" ry="14" fill="#2b2b2b" />
-              <path d="M150 66 L196 62 L196 92 L150 92 Z" fill="#101820" opacity="0.5" />
+              <path d={DOOR} fill="url(#kCabin)" />
+              <rect x="226" y="82" width="34" height="48" rx="12" fill="#7a5a36" />
+              <rect x="232" y="58" width="24" height="30" rx="10" fill="#8f6a3f" />
+              <ellipse cx="290" cy="100" rx="5" ry="14" fill="#202225" />
             </g>
 
-            {/* door */}
+            {/* front door */}
             <g className="wcDoor">
-              <path
-                d="M142 136 L142 96 L154 64 Q158 59 166 59 L238 59 Q246 59 252 66 L262 96 L262 136 Z"
-                fill="url(#wcBody)"
-                stroke="#7a3d00"
-                strokeOpacity="0.5"
-                strokeWidth="1.5"
-              />
-              <path d="M156 66 Q160 62 166 62 L196 62 L196 92 L150 92 Z" fill="url(#wcGlass)" />
-              <path d="M202 62 L238 62 Q244 62 248 68 L256 92 L202 92 Z" fill="url(#wcGlass)" />
-              <rect x="154" y="102" width="24" height="5" rx="2.5" fill="#7a3d00" />
-            </g>
-
-            {/* wheels */}
-            <g>
-              <circle cx="100" cy="142" r="28" fill="#15171b" />
-              <g className="wcSpokes" style={{ transformOrigin: "100px 142px" }}>
-                <circle cx="100" cy="142" r="17" fill="#2a2d33" stroke="#ff9d2e" strokeWidth="3" />
-                <path d="M100 126 V158 M84 142 H116 M89 131 L111 153 M111 131 L89 153" stroke="#ff9d2e" strokeWidth="2" />
-              </g>
-              <circle cx="300" cy="142" r="28" fill="#15171b" />
-              <g className="wcSpokes" style={{ transformOrigin: "300px 142px" }}>
-                <circle cx="300" cy="142" r="17" fill="#2a2d33" stroke="#ff9d2e" strokeWidth="3" />
-                <path d="M300 126 V158 M284 142 H316 M289 131 L311 153 M311 131 L289 153" stroke="#ff9d2e" strokeWidth="2" />
-              </g>
+              <path d={DOOR} fill="url(#kBody)" stroke="#14161a" strokeOpacity="0.7" strokeWidth="1.6" />
+              <path d="M216 56 L266 56 L290 92 L216 92 Z" fill="url(#kGlass)" />
+              <path d="M216 93 L292 93" stroke="#d3d8df" strokeWidth="1.8" />
+              <path d="M222 62 L240 56" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" />
+              <rect x="216" y="104" width="22" height="4" rx="2" fill="#12141a" />
+              <path d="M284 78 L304 70 L306 82 L290 86 Z" fill="#20242a" />
             </g>
           </svg>
         </div>

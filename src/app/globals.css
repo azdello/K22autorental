@@ -935,13 +935,18 @@ main, footer { position: relative; z-index: 1; }
 
 .wcStage { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 16 / 10; }
 .wcDisc {
-  position: absolute; left: 50%; bottom: 4%; width: 92%; height: 34%; transform: translateX(-50%);
-  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 157, 46, .35), rgba(255, 157, 46, 0) 70%);
+  position: absolute; left: 50%; bottom: 2%; width: 100%; height: 40%; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 157, 46, .28), rgba(255, 157, 46, 0) 72%);
 }
-.wcRing {
-  position: absolute; left: 50%; bottom: 8%; width: 80%; aspect-ratio: 1; margin-left: -40%;
-  border-radius: 50%; border: 2px dashed rgba(255, 157, 46, .55); box-shadow: 0 0 30px rgba(255, 157, 46, .25);
-  transform: translateY(34%) rotateX(74deg);
+.wcPlatform { position: absolute; left: 50%; bottom: 6%; width: 96%; aspect-ratio: 1; margin-left: -48%; transform: translateY(40%) rotateX(76deg); }
+.wcPlatform span { position: absolute; border-radius: 50%; }
+.wcRimOuter { inset: 0; background: linear-gradient(135deg, #5a5f68, #1b1d22 60%, #3a3e45); box-shadow: 0 0 0 3px #0a0b0d, 0 0 40px rgba(255, 157, 46, .25); }
+.wcTop { inset: 5%; background: radial-gradient(circle at 50% 40%, #2b2f36, #121418 70%); }
+.wcTicks {
+  inset: 7%; z-index: 1;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 157, 46, .9) 0 .8deg, transparent .8deg 7.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 82%, #000 83%, #000 97%, transparent 98%);
+  mask: radial-gradient(circle, transparent 82%, #000 83%, #000 97%, transparent 98%);
 }
 .wcPersp { position: absolute; inset: 0; display: grid; align-items: center; perspective: 900px; padding: 0 4%; }
 .wcTurn { width: 100%; opacity: 0; }
@@ -959,7 +964,7 @@ main, footer { position: relative; z-index: 1; }
   background: var(--signal); transform: rotate(45deg); border-radius: 3px;
 }
 
-.reveal.is-in .wcRing { animation: wcRingSpin 14s linear infinite; }
+.reveal.is-in .wcTicks { animation: wcTickSpin 14s linear infinite; }
 .reveal.is-in .wcTurn { animation: wcTurn 14s var(--ease) infinite; }
 .reveal.is-in .wcDoor { animation: wcDoor 14s ease-in-out infinite; }
 .reveal.is-in .wcInterior { animation: wcInterior 14s ease-in-out infinite; }
@@ -968,7 +973,7 @@ main, footer { position: relative; z-index: 1; }
 .reveal.is-in .wcBubble { animation: wcBubble 14s var(--ease) infinite; }
 .reveal.is-in .wcSpokes { animation: wcWheel 14s ease-out infinite; }
 
-@keyframes wcRingSpin { from { transform: translateY(34%) rotateX(74deg) rotateZ(0deg); } to { transform: translateY(34%) rotateX(74deg) rotateZ(360deg); } }
+@keyframes wcTickSpin { to { transform: rotate(360deg); } }
 @keyframes wcTurn {
   0% { transform: rotateY(-100deg) translateX(-30px); opacity: 0; }
   9% { opacity: 1; }
@@ -997,5 +1002,17 @@ main, footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .wcTurn { opacity: 1; animation: none !important; }
   .wcBubble { opacity: 1; transform: translateX(-50%) scale(1); animation: none !important; }
-  .wcRing, .wcDoor, .wcInterior, .wcSpill, .wcBeam, .wcSpokes { animation: none !important; }
+  .wcTicks, .wcDoor, .wcInterior, .wcSpill, .wcBeam, .wcSpokes { animation: none !important; }
 }
+
+/* ===== Dashboard dial in the hero ===== */
+.dialArc { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ringDraw 2.4s var(--ease) .3s forwards; }
+.dialNeedle { transform-origin: 200px 200px; transform: rotate(-120deg); animation: needleSweep 7s ease-in-out 1s infinite; }
+@keyframes needleSweep {
+  0% { transform: rotate(-120deg); } 28% { transform: rotate(95deg); } 36% { transform: rotate(80deg); }
+  55% { transform: rotate(-30deg); } 70% { transform: rotate(40deg); } 100% { transform: rotate(-120deg); }
+}
+.dialRoad { stroke-dashoffset: 0; animation: roadMove 1s linear infinite; }
+@keyframes roadMove { to { stroke-dashoffset: -20; } }
+.orbitCore { align-content: center; padding-top: 14%; }
+@media (prefers-reduced-motion: reduce) { .dialNeedle, .dialRoad { animation: none !important; } .dialArc { animation: none !important; stroke-dashoffset: 28; } }
