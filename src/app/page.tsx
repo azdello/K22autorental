@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Reveal from "./components/Reveal";
 import RouteTimeline from "./components/RouteTimeline";
 import CarGlyph from "./components/CarGlyph";
-import WelcomeCar from "./components/WelcomeCar";
+import SuvShowcase from "./components/SuvShowcase";
 import HeroCluster from "./components/HeroCluster";
 import SurroundView from "./components/SurroundView";
 
@@ -98,22 +98,10 @@ export default function HomePage() {
       {/* HERO */}
       <HeroCluster />
 
-      {/* SHOWROOM */}
-      <Reveal as="section" className="mt-20 sm:mt-28">
-        <div className="showroom glass">
-          <div className="showText">
-            <h2 className="display secTitle">Your car is ready when you are.</h2>
-            <p className="lead max-w-sm">
-              Choose a vehicle, call with your dates, and collect it in
-              Cairnlea. We keep it simple.
-            </p>
-            <Link href="/enquiry" className="btnSignal">
-              Send an enquiry
-            </Link>
-          </div>
-          <WelcomeCar />
-        </div>
-      </Reveal>
+      {/* SCROLL SUV */}
+      <div className="mt-16 sm:mt-24">
+        <SuvShowcase />
+      </div>
 
       {/* 360 VIEW */}
       <Reveal as="section" className="mt-20 sm:mt-28">
