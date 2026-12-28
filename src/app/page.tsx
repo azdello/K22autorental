@@ -5,7 +5,7 @@ import Reveal from "./components/Reveal";
 import Proof from "./components/Proof";
 import StoryScroll from "./components/StoryScroll";
 import FleetIcon from "./components/FleetIcon";
-import HeroCluster from "./components/HeroCluster";
+import Hero from "./components/Hero";
 
 export const metadata: Metadata = {
   title: "Car Rental Melbourne West & North | K22 Auto Rentals",
@@ -84,7 +84,7 @@ export default function HomePage() {
   return (
     <div>
       {/* HERO */}
-      <HeroCluster />
+      <Hero />
 
       {/* STORY */}
       <div className="mt-20 sm:mt-28">
@@ -150,18 +150,6 @@ export default function HomePage() {
         <h2 className="display secTitle max-w-xl">Renters keep coming back.</h2>
         <p className="lead mt-4 max-w-md">Real reviews from our Google page.</p>
         <Proof />
-      </Reveal>
-
-      {/* AREAS */}
-      <Reveal as="section" className="mt-24 sm:mt-32">
-        <h2 className="display secTitle max-w-xl">Car rental across the west and north.</h2>
-        <p className="lead mt-4 max-w-md">Pickup in Cairnlea, serving Melbourne&rsquo;s western and northern suburbs.</p>
-        <div className="seoChips mt-8">
-          {["cairnlea", "st-albans", "deer-park", "sunshine", "caroline-springs", "sydenham", "taylors-lakes", "keilor", "melton", "footscray", "werribee", "tullamarine", "essendon", "broadmeadows", "craigieburn", "reservoir", "preston", "epping"].map((s) => (
-            <Link key={s} href={`/car-rental/${s}`}>{s.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")}</Link>
-          ))}
-          <Link href="/car-rental">All suburbs</Link>
-        </div>
       </Reveal>
 
       {/* FINAL CTA */}
