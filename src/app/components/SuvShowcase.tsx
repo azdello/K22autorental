@@ -124,6 +124,17 @@ export default function SuvShowcase() {
         depth: 1.7, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 6, curveSegments: 24,
       });
       bodyGeo.translate(0, 0, -0.85);
+      {
+        const pos = bodyGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const end = smooth((Math.abs(x) - 1.7) / 0.7);
+          const low = 1 - 0.05 * smooth((0.55 - y) / 0.4);
+          pos.setZ(i, pos.getZ(i) * (1 - 0.16 * end) * low);
+        }
+        bodyGeo.computeVertexNormals();
+      }
       add(bodyGeo, paint, 0, 0, 0);
 
       /* ---------- greenhouse ---------- */
@@ -138,6 +149,14 @@ export default function SuvShowcase() {
         depth: 1.4, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.03, bevelSegments: 3,
       });
       ghGeo.translate(0, 0, -0.7);
+      {
+        const pos = ghGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const y = pos.getY(i);
+          pos.setZ(i, pos.getZ(i) * (1 - 0.1 * clamp((y - 1.08) / 0.64)));
+        }
+        ghGeo.computeVertexNormals();
+      }
       add(ghGeo, glass, 0, 0, 0);
 
       const roof = new RoundedBoxGeometry(2.4, 0.08, 1.56, 3, 0.03);
@@ -254,6 +273,56 @@ export default function SuvShowcase() {
         doors.push({ g: hinge, side: s });
       }
 
+
+      /* ---------- detail: grille, mirrors, handles, plates, shut lines ---------- */
+      const grille = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.2, 0.86, 3, 0.02), plastic);
+      grille.position.set(2.43, 0.74, 0);
+      car.add(grille);
+      for (let i = 0; i < 5; i++) add(new THREE.BoxGeometry(0.02, 0.012, 0.8), chrome, 2.46, 0.67 + i * 0.04, 0);
+      add(new THREE.BoxGeometry(0.075, 0.05, 0.2), chrome, 2.47, 0.76, 0);
+      add(new THREE.BoxGeometry(0.04, 0.07, 0.34), new THREE.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.6 }), 2.44, 0.33, 0);
+      add(new THREE.BoxGeometry(0.1, 0.06, 1.2), chrome, 2.4, 0.27, 0);
+      for (const s of [-1, 1]) {
+        add(new RoundedBoxGeometry(0.2, 0.12, 0.09, 3, 0.03), plastic, 0.95, 1.12, s * 1.0);
+        add(new THREE.BoxGeometry(0.02, 0.5, 0.012), plastic, 1.18 - 0.0, 0.7, s * 1.0).visible = false;
+        add(new THREE.BoxGeometry(0.012, 0.6, 0.01), brakeM, -0.1, 0.8, s * 0.985);
+        add(new THREE.BoxGeometry(0.012, 0.6, 0.01), brakeM, -1.15, 0.8, s * 0.985);
+        add(new THREE.BoxGeometry(0.12, 0.03, 0.04), chrome, -0.3, 0.98, s * 1.0);
+        add(new THREE.BoxGeometry(0.12, 0.03, 0.04), chrome, -1.35, 0.98, s * 1.0);
+        add(new THREE.BoxGeometry(0.5, 0.05, 0.08), plastic, 0.2, 0.2, s * 0.9);
+        add(new THREE.BoxGeometry(0.5, 0.05, 0.08), plastic, -0.4, 0.2, s * 0.9);
+      }
+      add(new THREE.BoxGeometry(0.02, 0.1, 0.34), new THREE.MeshStandardMaterial({ color: 0xf5f5f0, roughness: 0.5 }), -2.47, 0.5, 0);
+      const badge = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 8, 24), amber);
+      badge.rotation.y = Math.PI / 2;
+      badge.position.set(-2.46, 0.85, 0);
+      car.add(badge);
+
+      /* ---------- tailgate that lifts ---------- */
+      const hatch = new THREE.Group();
+      hatch.position.set(-1.78, 1.72, 0);
+      car.add(hatch);
+      const hl = 0.86;
+      const hang = Math.atan2(-0.64, -0.58);
+      const hm = new THREE.Group();
+      hm.rotation.z = hang;
+      hatch.add(hm);
+      add(new THREE.BoxGeometry(hl, 0.035, 1.26), glass, hl / 2, 0.02, 0, hm);
+      add(new THREE.BoxGeometry(hl, 0.05, 0.07), paint, hl / 2, 0.025, 0.66, hm);
+      add(new THREE.BoxGeometry(hl, 0.05, 0.07), paint, hl / 2, 0.025, -0.66, hm);
+      add(new THREE.BoxGeometry(0.07, 0.05, 1.26), paint, hl - 0.03, 0.025, 0, hm);
+
+      /* ---------- headlight beams ---------- */
+      const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff2cc, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+      const beams: InstanceType<typeof THREE.Mesh>[] = [];
+      for (const s of [-1, 1]) {
+        const b = new THREE.Mesh(new THREE.ConeGeometry(0.5, 3.2, 24, 1, true), beamMat);
+        b.rotation.z = -Math.PI / 2;
+        b.position.set(2.45 + 1.6, 0.9, s * 0.66);
+        car.add(b);
+        beams.push(b);
+      }
+
       /* ---------- turntable ---------- */
       const plat = new THREE.Mesh(
         new THREE.CylinderGeometry(3.7, 3.75, 0.14, 96),
@@ -343,6 +412,8 @@ export default function SuvShowcase() {
       let last = performance.now();
       let raf = 0;
       let lastStep = -1;
+      let roll = 0;
+      let prevCur = cur;
       const frame = (now: number) => {
         raf = requestAnimationFrame(frame);
         if (!visible) {
@@ -361,15 +432,21 @@ export default function SuvShowcase() {
           const o = d.side > 0 ? open1 : open2;
           d.g.rotation.y = d.side * o * 1.1;
         });
-        const roll = cur * TAU * 3;
-        wheels.forEach((w) => (w.rotation.z = -roll * 0));
+        const hOpen = bump(cur, 0.4, 0.05, 0.08);
+        hatch.rotation.z = -hOpen * 1.15;
+        beamMat.opacity = 0.07 * bump(cur, 0.5, 0.2, 0.15) + 0.03 * bump(cur, 0.14, 0.05, 0.05);
+        roll += (cur - prevCur) * 70;
+        prevCur = cur;
+        wheels.forEach((w) => (w.rotation.z = -roll));
+        car.position.y = Math.sin(cur * 90) * 0.004 * Math.min(1, Math.abs(target - cur) * 60);
+        car.rotation.z = (open1 + open2) * -0.004;
         const dist = (camera.userData.dist as number) || 12;
         const dolly = 1 - 0.1 * Math.sin(cur * Math.PI);
         camera.position.set(0, 2.5 + Math.sin(cur * TAU) * 0.5, dist * dolly);
         camera.lookAt(0, 1.35, 0);
         renderer.render(scene, camera);
 
-        const step = cur < 0.34 ? 0 : cur < 0.67 ? 1 : 2;
+        const step = cur < 0.3 ? 0 : cur < 0.62 ? 1 : 2;
         if (step !== lastStep) {
           lastStep = step;
           wrap.dataset.step = String(step);

@@ -6,7 +6,6 @@ import RouteTimeline from "./components/RouteTimeline";
 import CarGlyph from "./components/CarGlyph";
 import SuvShowcase from "./components/SuvShowcase";
 import HeroCluster from "./components/HeroCluster";
-import SurroundView from "./components/SurroundView";
 
 export const metadata: Metadata = {
   title: "K22 Auto Rentals | Vehicle Rentals in Victoria",
@@ -102,21 +101,6 @@ export default function HomePage() {
       <div className="mt-16 sm:mt-24">
         <SuvShowcase />
       </div>
-
-      {/* 360 VIEW */}
-      <Reveal as="section" className="mt-20 sm:mt-28">
-        <div className="showroom glass">
-          <SurroundView />
-          <div className="showText">
-            <h2 className="display secTitle">See all around the car.</h2>
-            <p className="lead max-w-sm">
-              A 360 camera joins four cameras into one bird&rsquo;s-eye view,
-              so you can see the whole car and how close everything is
-              before you move.
-            </p>
-          </div>
-        </div>
-      </Reveal>
 
       {/* STAT TILES */}
       <Reveal as="section" className="mt-14 sm:mt-20">

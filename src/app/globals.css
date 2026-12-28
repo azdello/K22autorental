@@ -1237,7 +1237,7 @@ main, footer { position: relative; z-index: 1; }
 }
 
 /* ===== Scroll-spinning 3D SUV ===== */
-.suvWrap { position: relative; height: 340vh; margin-inline: calc(50% - 50vw); }
+.suvWrap { position: relative; height: 230vh; margin-inline: calc(50% - 50vw); }
 .suvStick {
   position: sticky; top: 64px; height: calc(100vh - 64px); min-height: 520px; overflow: hidden;
   background: radial-gradient(70% 60% at 50% 55%, rgba(255, 157, 46, .12), transparent 70%), linear-gradient(180deg, #08090b, #0b0d11 60%, #07080a);
@@ -1260,7 +1260,7 @@ main, footer { position: relative; z-index: 1; }
 .suvCopy .secTitle { font-size: clamp(1.5rem, 3.2vw, 2.4rem); }
 .suvCopy .lead { font-size: .95rem; }
 @media (max-width: 700px) {
-  .suvWrap { height: 300vh; }
+  .suvWrap { height: 200vh; }
   .suvStick { top: 54px; height: calc(100vh - 54px); }
   .suvStats { top: 14px; transform: none; left: 12px; right: 12px; width: auto; padding: 8px; }
   .suvStats ul { grid-template-columns: repeat(3, 1fr); gap: 6px; }
