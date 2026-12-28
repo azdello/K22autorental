@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "./components/Reveal";
+import Proof from "./components/Proof";
 import StoryScroll from "./components/StoryScroll";
 import FleetIcon from "./components/FleetIcon";
 import HeroCluster from "./components/HeroCluster";
@@ -142,6 +143,13 @@ export default function HomePage() {
             </Link>
           ))}
         </Stagger>
+      </Reveal>
+
+      {/* PROOF */}
+      <Reveal as="section" className="mt-24 sm:mt-32">
+        <h2 className="display secTitle max-w-xl">Renters keep coming back.</h2>
+        <p className="lead mt-4 max-w-md">Real reviews from our Google page.</p>
+        <Proof />
       </Reveal>
 
       {/* FINAL CTA */}
