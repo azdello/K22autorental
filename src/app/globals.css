@@ -1412,3 +1412,35 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) { .stepList { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .stepList { grid-template-columns: 1fr; } .stepItem { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; padding: 18px; } .stepIco { grid-row: span 2; } .stepItem h3 { margin: 0 0 4px; } .stepNo { display: none; } }
 @media (prefers-reduced-motion: reduce) { .stepItem { opacity: 1; transform: none; } .stepIco { transform: none; } }
+
+/* ===== SEO landing pages ===== */
+.seoPage { max-width: 62rem; margin-inline: auto; }
+.seoTrail { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; color: var(--muted-2); margin-bottom: 1.4rem; }
+.seoTrail a { color: var(--muted); text-decoration: none; }
+.seoTrail a:hover { color: var(--signal); }
+.seoTrail i { font-style: normal; margin-left: .4rem; opacity: .5; }
+.seoH1 { max-width: 40rem; }
+.seoLead { margin-top: 1rem; max-width: 40rem; }
+.seoCtas { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+.seoSec { margin-top: 3.4rem; }
+.seoSec > h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 1.2rem; }
+.seoGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.seoGrid > div { padding: 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.025); display: grid; gap: 6px; }
+.seoGrid b { font-family: var(--font-display); font-size: 1.1rem; }
+.seoGrid span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.seoList { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+.seoList li { position: relative; padding-left: 1.6rem; color: #d6d8dd; line-height: 1.55; }
+.seoList li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 10px var(--signal); }
+.seoChips { display: flex; flex-wrap: wrap; gap: 8px; }
+.seoChips a { padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: #d6d8dd; text-decoration: none; font-size: .92rem; transition: all .3s; }
+.seoChips a:hover { border-color: var(--signal); color: #111; background: var(--signal); }
+.seoFaq { display: grid; gap: 10px; }
+.seoFaq details { border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 4px 18px; background: rgba(255,255,255,.02); }
+.seoFaq summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.seoFaq summary::after { content: "+"; color: var(--signal); font-size: 1.3rem; line-height: 1; transition: transform .3s; }
+.seoFaq details[open] summary::after { transform: rotate(45deg); }
+.seoFaq details p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; }
+.footAreas { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 2.4rem; font-size: .85rem; }
+.footAreas b { width: 100%; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.footAreas a { color: var(--muted-2); text-decoration: none; }
+.footAreas a:hover { color: var(--signal); }

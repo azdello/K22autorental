@@ -8,9 +8,9 @@ import FleetIcon from "./components/FleetIcon";
 import HeroCluster from "./components/HeroCluster";
 
 export const metadata: Metadata = {
-  title: "K22 Auto Rentals | Vehicle Rentals in Victoria",
+  title: "Car Rental Melbourne West & North | K22 Auto Rentals",
   description:
-    "Personal use, delivery-ready, and taxi-ready sedan & SUV rentals across Victoria. Pickup in Cairnlea. Call or send an enquiry and we'll confirm availability fast.",
+    "Car rental across Melbourne's west and north: hatchbacks, sedans, SUVs and taxi-ready cars with unlimited kms. Pickup in Cairnlea. Rated 5.0 on Google. Call 0430 277 558.",
   alternates: { canonical: "/" },
 };
 
@@ -150,6 +150,18 @@ export default function HomePage() {
         <h2 className="display secTitle max-w-xl">Renters keep coming back.</h2>
         <p className="lead mt-4 max-w-md">Real reviews from our Google page.</p>
         <Proof />
+      </Reveal>
+
+      {/* AREAS */}
+      <Reveal as="section" className="mt-24 sm:mt-32">
+        <h2 className="display secTitle max-w-xl">Car rental across the west and north.</h2>
+        <p className="lead mt-4 max-w-md">Pickup in Cairnlea, serving Melbourne&rsquo;s western and northern suburbs.</p>
+        <div className="seoChips mt-8">
+          {["cairnlea", "st-albans", "deer-park", "sunshine", "caroline-springs", "sydenham", "taylors-lakes", "keilor", "melton", "footscray", "werribee", "tullamarine", "essendon", "broadmeadows", "craigieburn", "reservoir", "preston", "epping"].map((s) => (
+            <Link key={s} href={`/car-rental/${s}`}>{s.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")}</Link>
+          ))}
+          <Link href="/car-rental">All suburbs</Link>
+        </div>
       </Reveal>
 
       {/* FINAL CTA */}

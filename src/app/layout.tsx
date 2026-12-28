@@ -10,7 +10,7 @@ const siteUrl = "https://k22autorentals.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "K22 Auto Rentals | Vehicle Rentals in Victoria",
+    default: "Car Rental Melbourne West & North | K22 Auto Rentals",
     template: "%s | K22 Auto Rentals",
   },
   description:
@@ -22,6 +22,15 @@ export const metadata: Metadata = {
     "delivery vehicle rental",
     "K22 Auto Rentals",
     "car hire Melbourne west",
+    "car rental Melbourne west",
+    "car rental Melbourne north",
+    "cheap car rental Cairnlea",
+    "taxi car rental Melbourne",
+    "delivery driver car rental",
+    "weekly car rental Melbourne",
+    "long term car rental Melbourne",
+    "Kluger rental Melbourne",
+    "Camry rental Melbourne",
   ],
   alternates: {
     canonical: "/",
@@ -72,7 +81,12 @@ const businessJsonLd = {
     addressRegion: "VIC",
     addressCountry: "AU",
   },
-  areaServed: "Victoria, Australia",
+  areaServed: [
+    "Cairnlea", "St Albans", "Deer Park", "Sunshine", "Caroline Springs", "Taylors Lakes", "Keilor", "Sydenham",
+    "Melton", "Footscray", "Werribee", "Point Cook", "Tullamarine", "Essendon", "Broadmeadows", "Craigieburn",
+    "Sunbury", "Reservoir", "Preston", "Thomastown", "Epping", "Coburg", "Brunswick",
+  ].map((n) => ({ "@type": "City", name: `${n}, Victoria` })),
+  geo: { "@type": "GeoCoordinates", latitude: -37.7389, longitude: 144.781 },
   priceRange: "$$",
   makesOffer: [
     { "@type": "Offer", itemOffered: { "@type": "Product", name: "Personal use vehicle rental" } },
@@ -141,6 +155,23 @@ export default function RootLayout({
                 </div>
               </div>
             </div>
+
+            <nav aria-label="Areas we serve" className="footAreas">
+              <b>Car rental near you</b>
+              <Link href="/car-rental/cairnlea">Cairnlea</Link>
+              <Link href="/car-rental/st-albans">St Albans</Link>
+              <Link href="/car-rental/sunshine">Sunshine</Link>
+              <Link href="/car-rental/deer-park">Deer Park</Link>
+              <Link href="/car-rental/sydenham">Sydenham</Link>
+              <Link href="/car-rental/footscray">Footscray</Link>
+              <Link href="/car-rental/tullamarine">Tullamarine</Link>
+              <Link href="/car-rental/broadmeadows">Broadmeadows</Link>
+              <Link href="/car-rental/craigieburn">Craigieburn</Link>
+              <Link href="/car-rental/reservoir">Reservoir</Link>
+              <Link href="/car-rental">All suburbs</Link>
+              <Link href="/taxi-car-rental">Taxi rental</Link>
+              <Link href="/delivery-car-rental">Delivery rental</Link>
+            </nav>
 
             <div className="hairline mt-10 pt-6 text-xs text-[var(--muted-2)]">
               &copy; {new Date().getFullYear()} K22 Auto Rentals. All rights
