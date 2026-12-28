@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import Image from "next/image";
+import FxLayer from "./components/FxLayer";
+import SiteNav from "./components/SiteNav";
 import Link from "next/link";
 
 const siteUrl = "https://k22autorentals.com";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | K22 Auto Rentals",
   },
   description:
-    "K22 Auto Rentals — reliable vehicle rentals for personal use, delivery work, and taxi-ready sedans & SUVs across Victoria. Pickup in Cairnlea. Call 0430 277 558.",
+    "K22 Auto Rentals: reliable vehicle rentals for personal use, delivery work, and taxi-ready sedans & SUVs across Victoria. Pickup in Cairnlea. Call 0430 277 558.",
   keywords: [
     "car rental Victoria",
     "vehicle hire Cairnlea",
@@ -94,92 +95,8 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased">
-        {/* Header */}
-        <header className="sticky top-0 z-50 border-b border-[var(--hairline)] bg-[var(--bg)]/90 backdrop-blur-md">
-          <div className="container flex items-center justify-between gap-4 py-4">
-            <Link href="/" className="flex items-center gap-3 shrink-0">
-              <Image
-                src="/k22-logo.png"
-                alt="K22 Auto Rentals logo"
-                width={130}
-                height={48}
-                priority
-                className="h-9 w-auto sm:h-10"
-              />
-            </Link>
-
-            <nav
-              aria-label="Primary"
-              className="hidden sm:flex items-center gap-1"
-            >
-              <Link
-                href="/"
-                className="px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-300"
-              >
-                Home
-              </Link>
-              <Link
-                href="/fleet"
-                className="px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-300"
-              >
-                Fleet
-              </Link>
-              <Link
-                href="/choose-us"
-                className="px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-300"
-              >
-                Choose Us
-              </Link>
-              <Link
-                href="/enquiry"
-                className="px-4 py-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-300"
-              >
-                Enquiry
-              </Link>
-            </nav>
-
-            <a
-              href="tel:0430277558"
-              className="mono flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--ink)] border border-[var(--hairline-strong)] rounded-full px-3 py-2 sm:px-4 sm:py-2.5 hover:border-[var(--signal)] hover:text-[var(--signal)] transition-colors duration-300 shrink-0"
-            >
-              <span
-                className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--signal)]"
-                aria-hidden="true"
-              />
-              0430 277 558
-            </a>
-          </div>
-
-          <nav
-            aria-label="Primary mobile"
-            className="flex flex-wrap sm:hidden container gap-x-6 gap-y-1 pb-4 -mt-1"
-          >
-            <Link
-              href="/"
-              className="text-sm font-semibold text-[var(--muted)] py-1"
-            >
-              Home
-            </Link>
-            <Link
-              href="/fleet"
-              className="text-sm font-semibold text-[var(--muted)] py-1"
-            >
-              Fleet
-            </Link>
-            <Link
-              href="/choose-us"
-              className="text-sm font-semibold text-[var(--muted)] py-1"
-            >
-              Choose Us
-            </Link>
-            <Link
-              href="/enquiry"
-              className="text-sm font-semibold text-[var(--muted)] py-1"
-            >
-              Enquiry
-            </Link>
-          </nav>
-        </header>
+        <FxLayer />
+        <SiteNav />
 
         {/* Page */}
         <main className="container py-14 sm:py-20">{children}</main>
@@ -225,7 +142,7 @@ export default function RootLayout({
             </div>
 
             <div className="hairline mt-10 pt-6 text-xs text-[var(--muted-2)]">
-              © {new Date().getFullYear()} K22 Auto Rentals. All rights
+              &copy; {new Date().getFullYear()} K22 Auto Rentals. All rights
               reserved.
             </div>
           </div>
