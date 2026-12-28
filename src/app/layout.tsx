@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import FxLayer from "./components/FxLayer";
-import SiteNav from "./components/SiteNav";
+import ClusterHeader from "./components/ClusterHeader";
 import Link from "next/link";
 
 const siteUrl = "https://k22autorentals.com";
@@ -96,10 +96,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased">
         <FxLayer />
-        <SiteNav />
+        <ClusterHeader />
 
         {/* Page */}
-        <main className="container py-14 sm:py-20">{children}</main>
+        <main className="container pt-6 pb-16 sm:pt-10 sm:pb-20">{children}</main>
 
         {/* Footer */}
         <footer className="hairline mt-20">
@@ -115,11 +115,10 @@ export default function RootLayout({
 
               <div className="sm:text-right">
                 <div className="eyebrow sm:justify-end">Call to book</div>
-                <a
-                  href="tel:0430277558"
-                  className="mono mt-3 block text-2xl font-semibold text-[var(--ink)] hover:text-[var(--signal)] transition-colors duration-300"
-                >
-                  0430 277 558
+                <a href="tel:0430277558" className="mono odoPhone" aria-label="Call 0430 277 558">
+                  {"0430 277 558".split("").map((ch, n) =>
+                    ch === " " ? <span key={n} className="sp" /> : <span key={n}>{ch}</span>
+                  )}
                 </a>
                 <div className="mt-5 flex flex-wrap gap-2.5 sm:justify-end">
                   <Link href="/fleet" className="btnOutline text-xs h-10 px-4">

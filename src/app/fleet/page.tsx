@@ -12,28 +12,28 @@ export const metadata: Metadata = {
 
 const fleet = [
   {
-    code: "DL·01",
+    code: "DL-01",
     title: "Delivery-Ready",
     enquiryType: "Delivery-Ready Vehicles",
     desc: "Reliable options suited to delivery work, kept in good condition and ready to go, subject to availability.",
     status: "Call to confirm",
   },
   {
-    code: "PU·02",
+    code: "PU-02",
     title: "Personal Use",
     enquiryType: "Personal Use Vehicles",
     desc: "Comfortable daily drivers for commuting, errands, and personal travel, with nothing complicated attached.",
     status: "Call to confirm",
   },
   {
-    code: "TS·03",
+    code: "TS-03",
     title: "Taxi Sedan",
     enquiryType: "Taxi Sedans",
     desc: "Taxi-ready sedans set up to meet requirements, with guidance available if you're getting started.",
     status: "Call to confirm",
   },
   {
-    code: "TV·04",
+    code: "TV-04",
     title: "Taxi SUV",
     enquiryType: "Taxi SUVs",
     desc: "Taxi-ready SUVs for extra space and comfort on longer shifts or larger fares.",
@@ -47,12 +47,12 @@ const included = [
   { title: "Friendly staff", desc: "Straightforward answers over the phone, from the first call through to pickup." },
   { title: "Convenient location", desc: "A simple pickup process out of Cairnlea, with clear guidance if it's your first time." },
   { title: "Customer focused", desc: "We'd rather sort a problem on the call than leave you chasing us afterwards." },
-  { title: "Easy booking", desc: "Sort dates and vehicle type in one call or a short enquiry — that's the whole process." },
+  { title: "Easy booking", desc: "Sort dates and vehicle type in one call or a short enquiry. That's the whole process." },
 ];
 
 const tips = [
   { title: "Have dates ready", desc: "Sharing start and end dates upfront lets us confirm the right vehicle faster." },
-  { title: "Mention the purpose", desc: "Delivery, personal use, or taxi work — telling us early means fewer questions later." },
+  { title: "Mention the purpose", desc: "Delivery, personal use, or taxi work. Telling us early means fewer questions later." },
   { title: "Taxi requirements", desc: "If it's for taxi use, flag it early so we can guide you through what's needed before pickup." },
 ];
 
@@ -64,7 +64,7 @@ export default function FleetPage() {
         <h1 className="display mt-6 text-4xl sm:text-6xl">The fleet</h1>
         <p className="lead mt-6 max-w-md">
           Four categories. Pick what fits and call or send an enquiry with
-          your dates — we&rsquo;ll confirm availability fast.
+          your dates and we&rsquo;ll confirm availability fast.
         </p>
 
         <div className="mt-9 flex flex-col sm:flex-row gap-4">
@@ -77,7 +77,7 @@ export default function FleetPage() {
         </div>
       </div>
 
-      {/* Fleet list — full */}
+      {/* Fleet list, full */}
       <Reveal as="div" className="mt-16 sm:mt-20">
         <div className="fleetList">
           {fleet.map((v) => (

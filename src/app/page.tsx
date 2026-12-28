@@ -5,6 +5,7 @@ import Reveal from "./components/Reveal";
 import RouteTimeline from "./components/RouteTimeline";
 import CarGlyph from "./components/CarGlyph";
 import WelcomeCar from "./components/WelcomeCar";
+import HeroCluster from "./components/HeroCluster";
 import SurroundView from "./components/SurroundView";
 
 export const metadata: Metadata = {
@@ -95,106 +96,7 @@ export default function HomePage() {
   return (
     <div>
       {/* HERO */}
-      <section className="heroGrid">
-        <div>
-          <span className="pill rise" style={{ "--i": 0 } as CSSProperties}>
-            <span className="pillDot" aria-hidden="true" />
-            Vehicle hire in Victoria
-          </span>
-          <h1
-            className="display heroTitle rise"
-            style={{ "--i": 1 } as CSSProperties}
-          >
-            Rentals that
-            <br />
-            <span className="heroGlow">show up ready.</span>
-          </h1>
-          <p
-            className="lead mt-7 max-w-md rise"
-            style={{ "--i": 2 } as CSSProperties}
-          >
-            Personal use, delivery work, and taxi-ready sedans &amp; SUVs
-            across Victoria. Call with your dates and vehicle type and we
-            confirm availability on the spot.
-          </p>
-          <div
-            className="mt-9 flex flex-col sm:flex-row gap-4 rise"
-            style={{ "--i": 3 } as CSSProperties}
-          >
-            <a href="tel:0430277558" className="btnSignal pulse">
-              Call 0430 277 558
-            </a>
-            <Link href="/enquiry" className="btnOutline">
-              Send an enquiry
-            </Link>
-          </div>
-        </div>
-
-        <div className="orbitWrap rise" style={{ "--i": 2 } as CSSProperties} aria-hidden="true">
-          <div className="orbitBox">
-            <svg viewBox="0 0 400 400" fill="none">
-              <defs>
-                <linearGradient id="k22g" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#ffd166" />
-                  <stop offset="1" stopColor="#ff9d2e" />
-                </linearGradient>
-              </defs>
-              <circle cx="200" cy="200" r="184" fill="#0f1114" stroke="rgba(255,255,255,.12)" strokeWidth="2" />
-              <circle cx="200" cy="200" r="170" stroke="rgba(255,255,255,.06)" strokeWidth="1.5" />
-              {Array.from({ length: 41 }).map((_, n) => {
-                const ang = (135 + n * 6.75) * (Math.PI / 180);
-                const major = n % 5 === 0;
-                const r1 = major ? 140 : 150;
-                const r2 = 162;
-                return (
-                  <line
-                    key={n}
-                    x1={(200 + r1 * Math.cos(ang)).toFixed(2)}
-                    y1={(200 + r1 * Math.sin(ang)).toFixed(2)}
-                    x2={(200 + r2 * Math.cos(ang)).toFixed(2)}
-                    y2={(200 + r2 * Math.sin(ang)).toFixed(2)}
-                    stroke={n > 32 ? "#ff5a3c" : major ? "#f3f2ee" : "rgba(255,255,255,.4)"}
-                    strokeWidth={major ? 3 : 1.5}
-                    strokeLinecap="round"
-                  />
-                );
-              })}
-              <path className="dialArc" d="M 82 318 A 168 168 0 1 1 318 318" pathLength="100" stroke="url(#k22g)" strokeWidth="6" strokeLinecap="round" />
-              <g className="dialNeedle">
-                <path d="M200 208 L196 196 L200 60 L204 196 Z" fill="#ff9d2e" />
-                <circle cx="200" cy="200" r="12" fill="#1b1d21" stroke="#ff9d2e" strokeWidth="3" />
-              </g>
-              <g transform="translate(176 268) scale(2)" className="orbitCar">
-                <CarGlyph />
-              </g>
-              <path className="dialRoad" d="M120 330 L280 330" stroke="rgba(255,255,255,.5)" strokeWidth="2" strokeDasharray="10 10" />
-            </svg>
-            <div className="orbitCore">
-              <div className="display">Cairnlea</div>
-              <small>Pickup point</small>
-            </div>
-
-            <div className="floatCard fc1">
-              <span className="fcIcon">
-                <Icon d="M5 13l4 4L19 7" />
-              </span>
-              <span>
-                <b>Availability confirmed</b>
-                <small>While you are on the call</small>
-              </span>
-            </div>
-            <div className="floatCard fc2">
-              <span className="fcIcon alt">
-                <Icon d="M4 7h16M4 12h10M4 17h6" />
-              </span>
-              <span>
-                <b>Sedan, SUV, taxi-ready</b>
-                <small>Matched to the job</small>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroCluster />
 
       {/* SHOWROOM */}
       <Reveal as="section" className="mt-20 sm:mt-28">

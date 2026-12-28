@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function EnquiryPage() {
   return (
-    <Suspense fallback={<div className="text-[var(--muted)]">Loading…</div>}>
+    <Suspense fallback={<div className="text-[var(--muted)]">Loading...</div>}>
       <EnquiryClient />
     </Suspense>
   );

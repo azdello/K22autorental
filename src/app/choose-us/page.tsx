@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 const reasons = [
   { title: "Good quality vehicles", desc: "We keep our vehicles clean and mechanically sound, so they're genuinely ready to drive when you arrive." },
   { title: "Unlimited kms", desc: "Drive as far as the trip or the job takes you, without watching a mileage limit." },
-  { title: "Friendly staff", desc: "Clear, straightforward communication before, during, and after your rental — no runaround." },
+  { title: "Friendly staff", desc: "Clear, straightforward communication before, during, and after your rental, with no runaround." },
   { title: "Convenient location", desc: "An easy pickup process out of Cairnlea, with guidance if it's your first time hiring with us." },
   { title: "Customer focused", desc: "We'd rather solve something on the call than have you chasing us about it later." },
   { title: "Fast confirmations", desc: "Call or enquire with your dates and vehicle type, and we confirm availability there and then." },
 ];
 
 const steps = [
-  { title: "Reach out", desc: "Call us or send an enquiry with your dates, vehicle type, and contact details — whichever's easier." },
+  { title: "Reach out", desc: "Call us or send an enquiry with your dates, vehicle type, and contact details, whichever's easier." },
   { title: "Confirm", desc: "We confirm availability and next steps on the same call, not with a delayed follow-up." },
   { title: "Pick up", desc: "We provide pickup details so you can collect the vehicle and drive away." },
 ];
