@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "./components/Reveal";
 import StoryScroll from "./components/StoryScroll";
+import FleetIcon from "./components/FleetIcon";
 import HeroCluster from "./components/HeroCluster";
 
 export const metadata: Metadata = {
@@ -15,27 +16,35 @@ export const metadata: Metadata = {
 const fleetPreview = [
   {
     name: "Hatchback",
+    kind: "hatch" as const,
     hue: 195,
     desc: "Compact and easy to park, built for daily driving, commuting, and errands around town.",
+    models: ["Echo", "Yaris"],
     status: "Call to confirm",
   },
   {
     name: "Sedan",
+    kind: "sedan" as const,
     hue: 32,
     desc: "A smoother ride with extra boot space, better suited to longer trips or interstate runs.",
-    status: "Call to confirm",
-  },
-  {
-    name: "Taxi-ready",
-    hue: 48,
-    desc: "Sedan and SUV options already set up to meet taxi requirements, with guidance if you're new to it.",
+    models: ["Camry", "Corolla", "Civic", "Yaris"],
     status: "Call to confirm",
   },
   {
     name: "SUV / 7-seat",
+    kind: "suv" as const,
     hue: 160,
     desc: "Extra room for families or crews, and a solid pick for longer-term hire.",
+    models: ["Kluger", "CX-9"],
     status: "Limited spots",
+  },
+  {
+    name: "Taxi-ready",
+    kind: "taxi" as const,
+    hue: 48,
+    desc: "Sedan and SUV options already set up to meet taxi requirements, with guidance if you're new to it.",
+    models: ["Camry", "Kluger"],
+    status: "Call to confirm",
   },
 ];
 
@@ -200,7 +209,7 @@ export default function HomePage() {
               <div className="fleetArt" aria-hidden="true">
                 <span className="fa1" />
                 <span className="fa2" />
-                <span className="fleetNum">{String(i + 1).padStart(2, "0")}</span>
+                <FleetIcon kind={v.kind} className="fleetIcon" />
               </div>
               <div className="fleetBody">
                 <div className="fleetTop">
@@ -211,6 +220,11 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p>{v.desc}</p>
+                <div className="modelChips">
+                  {v.models.map((m) => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </div>
                 <span className="cardGo">Enquire about this one</span>
               </div>
             </Link>

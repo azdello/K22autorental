@@ -1318,3 +1318,33 @@ main, footer { position: relative; z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .marqueeTrack, .storyShine { animation: none !important; } }
 .storyCard > span, .storyCard > b { opacity: var(--ct, 1); }
+
+/* icons, model chips, story list */
+.fleetIcon { position: relative; z-index: 1; width: 150px; height: auto; color: hsl(var(--h) 95% 66%); filter: drop-shadow(0 0 14px hsl(var(--h) 95% 60% / .55)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.fleetIcon path, .fleetIcon g { stroke-dasharray: 260; stroke-dashoffset: 260; animation: iconDraw 1.6s .2s cubic-bezier(.4,0,.2,1) forwards; }
+.fleetCard:hover .fleetIcon { transform: translateX(6px) scale(1.06); }
+@keyframes iconDraw { to { stroke-dashoffset: 0; } }
+.modelChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.modelChips span { font-family: var(--font-mono); font-size: .72rem; padding: 4px 10px; border-radius: 999px; border: 1px solid hsl(var(--h, 32) 90% 60% / .4); color: hsl(var(--h, 32) 95% 72%); background: hsl(var(--h, 32) 90% 60% / .08); }
+.fleetModels { margin-top: 6px; font-family: var(--font-mono); font-size: .78rem; color: var(--signal); }
+.storyList { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; position: relative; z-index: 2; }
+.storyItem { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02); opacity: .45; transform: scale(.97) translateX(10px); transition: all .5s cubic-bezier(.2,.8,.2,1); }
+.storyItem.done { opacity: .7; }
+.storyItem.on { opacity: 1; transform: none; border-color: rgba(255,157,46,.6); background: linear-gradient(120deg, rgba(255,157,46,.14), rgba(255,157,46,.03)); box-shadow: 0 0 34px rgba(255,157,46,.18); }
+.storyIco { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); color: var(--muted); transition: all .5s; flex: none; }
+.storyItem.on .storyIco { color: #111; background: var(--signal); border-color: var(--signal); box-shadow: 0 0 22px rgba(255,157,46,.5); animation: icoPop .6s cubic-bezier(.2,1.4,.3,1); }
+.storyItem.done .storyIco { color: var(--signal); border-color: rgba(255,157,46,.4); }
+@keyframes icoPop { 0% { transform: scale(.7) rotate(-12deg); } 100% { transform: none; } }
+.storyItemText b { display: block; font-family: var(--font-display); font-size: 1.25rem; }
+.storyItemText i { font-style: normal; color: var(--muted); font-size: .9rem; }
+@media (max-width: 820px) {
+  .storyList { order: -1; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .storyItem { flex-direction: column; text-align: center; padding: 12px 6px; gap: 8px; transform: none; }
+  .storyItemText i { display: none; }
+  .storyItemText b { font-size: .85rem; }
+  .storyIco { width: 44px; height: 44px; }
+  .fleetIcon { width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) { .fleetIcon path, .fleetIcon g { animation: none; stroke-dashoffset: 0; } }
+@media (max-width: 820px) { .storyDots { display: none; } }
+@media (min-width: 821px) { .storyDots { display: none; } }

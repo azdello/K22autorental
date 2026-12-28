@@ -21,6 +21,7 @@ const fleet = [
   {
     code: "PU-02",
     title: "Personal Use",
+    models: "Echo, Yaris, Corolla, Camry, Civic",
     enquiryType: "Personal Use Vehicles",
     desc: "Comfortable daily drivers for commuting, errands, and personal travel, with nothing complicated attached.",
     status: "Call to confirm",
@@ -28,6 +29,7 @@ const fleet = [
   {
     code: "TS-03",
     title: "Taxi Sedan",
+    models: "Camry",
     enquiryType: "Taxi Sedans",
     desc: "Taxi-ready sedans set up to meet requirements, with guidance available if you're getting started.",
     status: "Call to confirm",
@@ -35,6 +37,7 @@ const fleet = [
   {
     code: "TV-04",
     title: "Taxi SUV",
+    models: "Kluger",
     enquiryType: "Taxi SUVs",
     desc: "Taxi-ready SUVs for extra space and comfort on longer shifts or larger fares.",
     status: "Limited spots",
@@ -91,6 +94,9 @@ export default function FleetPage() {
                 <div className="fleetText">
                   <div className="fleetName">{v.title}</div>
                   <div className="fleetDesc">{v.desc}</div>
+                  {"models" in v && v.models ? (
+                    <div className="fleetModels">{v.models}</div>
+                  ) : null}
                 </div>
               </div>
               <div className="flex items-center gap-4">

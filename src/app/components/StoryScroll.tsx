@@ -3,13 +3,20 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+const svgp = { viewBox: "0 0 24 24", width: 26, height: 26, fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+const ICONS = [
+  <svg key="p" {...svgp}><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" /></svg>,
+  <svg key="c" {...svgp}><circle cx="12" cy="12" r="9" /><path d="M8 12.500l3 3 5-6" /></svg>,
+  <svg key="l" {...svgp}><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z" /><circle cx="12" cy="10" r="2.500" /></svg>,
+  <svg key="k" {...svgp}><circle cx="8" cy="15" r="4" /><path d="M11 12l9-9M16 7l3 3M14 9l2 2" /></svg>,
+];
+
 type Chapter = { kicker: string; title: string; desc: string; big: string };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 export default function StoryScroll({ chapters }: { chapters: Chapter[] }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const cards = useRef<(HTMLDivElement | null)[]>([]);
   const fill = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
   const n = chapters.length;
@@ -29,21 +36,6 @@ export default function StoryScroll({ chapters }: { chapters: Chapter[] }) {
       target = clamp(-r.top / Math.max(total, 1)) * (n - 1);
     };
     const paint = () => {
-      cards.current.forEach((c, i) => {
-        if (!c) return;
-        const d = i - cur; // 0 = front, >0 waiting behind, <0 gone
-        const behind = clamp(d, 0, 3);
-        const gone = clamp(-d, 0, 1);
-        const x = behind * 34 - gone * 40;
-        const y = behind * -26 - gone * 90;
-        const z = behind * -110;
-        const rz = behind * -3.5 + gone * 8;
-        const op = d > 3 ? 0 : d >= 0 ? 1 - behind * 0.2 : 1 - gone;
-        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(-14deg) rotateZ(${rz}deg)`;
-        c.style.opacity = String(Math.max(op, 0));
-        c.style.setProperty("--ct", String(1 - clamp(d * 1.6, 0, 1)));
-        c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
-      });
       if (fill.current) fill.current.style.transform = `scaleY(${n > 1 ? cur / (n - 1) : 1})`;
       const a = clamp(Math.round(cur), 0, n - 1);
       if (a !== lastActive) {
@@ -118,16 +110,17 @@ export default function StoryScroll({ chapters }: { chapters: Chapter[] }) {
           </div>
         </div>
 
-        <div className="storyDeck" aria-hidden="true">
+        <ol className="storyList">
           {chapters.map((c, i) => (
-            <div className="storyCard" key={c.kicker} ref={(e) => { cards.current[i] = e; }}>
-              <span className="storyNum">{String(i + 1).padStart(2, "0")}</span>
-              <b>{c.big}</b>
-              <span className="storyKick">{c.kicker}</span>
-              <i className="storyShine" />
-            </div>
+            <li key={c.kicker} className={`storyItem ${i === active ? "on" : ""} ${i < active ? "done" : ""}`}>
+              <span className="storyIco">{ICONS[i % ICONS.length]}</span>
+              <span className="storyItemText">
+                <b>{c.kicker}</b>
+                <i>{c.big}</i>
+              </span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
