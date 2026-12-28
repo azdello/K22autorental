@@ -1542,3 +1542,17 @@ html, body { overflow-x: clip; }
 .bgR { right: -20vw; }
 .bgRead { fill: rgba(255,157,46,.55); }
 @media (max-width: 820px) { .bgDial { opacity: .2; } .bgL { left: -52vw; top: 24%; } .bgR { right: -58vw; } }
+
+/* ===== Road divider ===== */
+.road { position: relative; height: 64px; margin-inline: calc(50% - 50vw); overflow: hidden; background: #0e1014; }
+.roadEdge { position: absolute; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.22); }
+.roadTop { top: 8px; }
+.roadBot { bottom: 8px; }
+.roadLine { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: repeating-linear-gradient(90deg, rgba(255,214,102,.9) 0 40px, transparent 40px 80px); background-position-x: var(--ro, 0px); }
+.roadCar { position: absolute; left: 0; top: 50%; width: 70px; height: 24px; margin-top: -26px; will-change: transform; }
+.roadLamp { position: absolute; right: 0; width: 9px; height: 9px; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 14px 4px rgba(255,236,170,.85); }
+.roadLamp:nth-of-type(2) { top: 2px; }
+.roadLamp:nth-of-type(3) { top: 14px; }
+.roadBeam { position: absolute; left: 100%; top: -14px; width: 40vw; max-width: 380px; height: 52px; margin-left: 4px; background: linear-gradient(90deg, rgba(255,236,170,.32), transparent); clip-path: polygon(0 36%, 100% 0, 100% 100%, 0 64%); }
+@media (max-width: 640px) { .road { height: 52px; } .roadCar { margin-top: -22px; } }
+@media (prefers-reduced-motion: reduce) { .roadLine { background-position-x: 0; } }

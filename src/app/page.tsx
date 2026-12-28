@@ -5,6 +5,7 @@ import Reveal from "./components/Reveal";
 import Proof from "./components/Proof";
 import StoryScroll from "./components/StoryScroll";
 import FleetIcon from "./components/FleetIcon";
+import RoadDivider from "./components/RoadDivider";
 import Hero from "./components/Hero";
 
 export const metadata: Metadata = {
@@ -160,6 +161,8 @@ export default function HomePage() {
         </Stagger>
       </Reveal>
 
+      <div className="mt-20 sm:mt-28"><RoadDivider /></div>
+
       {/* BENEFITS */}
       <Reveal as="section" className="mt-24 sm:mt-32">
         <h2 className="display secTitle max-w-xl">What comes with the car.</h2>
@@ -181,6 +184,8 @@ export default function HomePage() {
         <p className="lead mt-4 max-w-md">Real reviews from our Google page.</p>
         <Proof />
       </Reveal>
+
+      <div className="mt-20 sm:mt-28"><RoadDivider /></div>
 
       {/* FINAL CTA */}
       <Reveal as="section" className="mt-24 sm:mt-32">
