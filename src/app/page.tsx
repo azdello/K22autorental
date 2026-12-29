@@ -5,6 +5,7 @@ import Reveal from "./components/Reveal";
 import Proof from "./components/Proof";
 import StoryScroll from "./components/StoryScroll";
 import FleetIcon from "./components/FleetIcon";
+import BigWords from "./components/BigWords";
 import RoadDivider from "./components/RoadDivider";
 import Hero from "./components/Hero";
 
@@ -118,6 +119,8 @@ export default function HomePage() {
         </p>
       </Reveal>
 
+      <div className="mt-20 sm:mt-28"><BigWords /></div>
+
       {/* FLEET */}
       <Reveal as="section" className="mt-24 sm:mt-32">
         <div className="secHead">
@@ -164,7 +167,7 @@ export default function HomePage() {
       <div className="mt-20 sm:mt-28"><RoadDivider /></div>
 
       {/* BENEFITS */}
-      <Reveal as="section" className="mt-24 sm:mt-32">
+      <Reveal as="section" className="blockAmber mt-24 sm:mt-32">
         <h2 className="display secTitle max-w-xl">What comes with the car.</h2>
         <p className="lead mt-4 max-w-md">The boring parts are looked after, so you can just drive.</p>
         <Stagger className="perks mt-10">
