@@ -5,6 +5,7 @@ import Reveal from "./components/Reveal";
 import Proof from "./components/Proof";
 import StoryScroll from "./components/StoryScroll";
 import FleetIcon from "./components/FleetIcon";
+import ExplodedCar from "./components/ExplodedCar";
 import BigWords from "./components/BigWords";
 import RoadDivider from "./components/RoadDivider";
 import Hero from "./components/Hero";
@@ -167,10 +168,11 @@ export default function HomePage() {
       <div className="mt-20 sm:mt-28"><RoadDivider /></div>
 
       {/* BENEFITS */}
-      <Reveal as="section" className="blockAmber mt-24 sm:mt-32">
+      <Reveal as="section" className="mt-24 sm:mt-32">
         <h2 className="display secTitle max-w-xl">What comes with the car.</h2>
         <p className="lead mt-4 max-w-md">The boring parts are looked after, so you can just drive.</p>
-        <Stagger className="perks mt-10">
+        <ExplodedCar />
+        <Stagger className="perks mt-6">
           {perks.map((x, i) => (
             <div className="perk" key={x.title} style={{ "--i": i } as CSSProperties}>
               <span className="perkIco"><Icon d={x.icon} /></span>
